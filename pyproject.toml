@@ -9,7 +9,9 @@ dependencies = [
     "openai-whisper>=20250625",
     "pillow>=13.0.0",
     "pytesseract>=0.3.13",
-    "pytube>=15.0.0",
+    "pyannote.audio>=4.2.0",
+    "yt-dlp[default]>=2026.12.6",
+    "torch>=2.14.1",
 ]
 
 [dependency-groups]
@@ -17,6 +19,7 @@ dev = [
     "deptry>=0.25.1",
     "docstring-tailor>=0.4.1",
     "mypy>=1.19.0",
+    "nbformat>=5.11.1",
     "pyright>=1.1.414",
     "ruff>=0.14.8",
     "ty>=0.0.29",
@@ -25,3 +28,10 @@ dev = [
 [tool.docstring_tailor]
 line-length = 80
 style = "google"
+
+[tool.ruff]
+extend-exclude = ["*.ipynb"]
+force-exclude = true
+
+[tool.ty.src]
+exclude = ["**/*.ipynb"]

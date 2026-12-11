@@ -26,6 +26,17 @@ ty:
 	uv run ty check $(PROJECT_NAME)
 	@echo "🔍 Successfully executed ty."
 
+# Export every marimo notebook to a Jupyter notebook next to it, so it can be read on GitHub.
+# Without outputs: exporting with outputs runs the notebook, which for speech_to_text means
+# loading the models and transcribing everything in data/input.
+ipynb:
+	for nb in notebooks/*.py; do \
+		out="$${nb%.py}.ipynb"; \
+		echo "Exporting $$nb to $$out"; \
+		uv run marimo export ipynb "$$nb" -o "$$out" --sort top-down --force; \
+	done
+	@echo "📓 Successfully exported notebooks to ipynb."
+
 # Remove caches and temporary files
 clean:
 	@find . -type d \( \
@@ -52,6 +63,7 @@ all:
 	make format-docstrings
 	make pyright
 	make ty
+	make ipynb
 	make clean
 	make git
 	@echo "⚡ Successfully executed all tasks."
