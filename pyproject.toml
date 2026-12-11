@@ -33,5 +33,9 @@ style = "google"
 extend-exclude = ["*.ipynb"]
 force-exclude = true
 
+[tool.ruff.lint]
+# Ruff's default rules, plus import sorting.
+extend-select = ["I"]
+
 [tool.ty.src]
 exclude = ["**/*.ipynb"]

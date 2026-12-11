@@ -4,7 +4,7 @@ Stand-alone [marimo](https://marimo.io) notebooks, each one a small tool of its 
 
 ## Notebooks
 
-- [`speech_to_text`](notebooks/speech_to_text.ipynb): 🎙️ Turns recordings into transcripts that show who said what, with a timestamp per paragraph. [Whisper](https://github.com/openai/whisper) writes down what is said and [pyannote](https://github.com/pyannote/pyannote-audio) finds who speaks when. The input is every audio file in `data/input/` or a YouTube video, and the output is one `.txt` or `.md` per recording in `data/output/`. The notebook starts with its own setup and usage instructions.
+- [`speech_to_text`](notebooks/speech_to_text.ipynb): 🎙️ Turns recordings into transcripts that show who said what, with a timestamp per paragraph. [Whisper](https://github.com/openai/whisper) writes down what is said and [pyannote](https://github.com/pyannote/pyannote-audio) finds who speaks when. The input is every audio and video file in `data/input/` or a YouTube video, and the output is one transcript (`.txt` or `.md`) or subtitle file (`.srt` or `.vtt`) per recording in `data/output/`. The notebook starts with its own setup and usage instructions.
 
 - `image_to_text`: 🖼️ Automates OCR extraction from image files, saves the recognized text to a .txt file, and optionally converts the results into a PDF document.
 
@@ -13,7 +13,6 @@ Stand-alone [marimo](https://marimo.io) notebooks, each one a small tool of its 
 ```
 notebooks/   the marimo notebooks (.py), each with a Jupyter export (.ipynb) next to it
 data/        input and output files of the notebooks (not tracked in git)
-scripts/     helper scripts, e.g. extract_audio.py to get the audio out of a video
 ```
 
 ## Usage

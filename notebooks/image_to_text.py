@@ -32,11 +32,10 @@ def _(mo):
 
 @app.cell
 def _():
-    import marimo as mo
-
-    import pytesseract
-
     from pathlib import Path
+
+    import marimo as mo
+    import pytesseract
     from PIL import Image
 
     return Image, Path, mo, pytesseract
